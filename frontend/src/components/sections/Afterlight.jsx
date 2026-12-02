@@ -66,7 +66,7 @@ export default function Afterlight() {
                 href={IDENTITY.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 mt-4 font-hud text-[11px] tracking-[0.25em] uppercase px-6 py-4 rounded-xl bg-[#F2B66D] text-[#070A0D] hover:bg-[#55C8D5] transition-colors duration-300"
+                className="btn-future-solid flex items-center justify-center gap-2.5 mt-4 font-hud text-[11px] tracking-[0.25em] uppercase px-6 py-4"
               >
                 <FileDown size={15} strokeWidth={2.2} /> {t.afCv}
               </a>

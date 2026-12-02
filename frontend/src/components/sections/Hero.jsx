@@ -66,7 +66,7 @@ export default function Hero() {
               <button
                 data-testid="hero-enter-complex-button"
                 onClick={enter}
-                className="btn-sweep font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 bg-[#F2B66D] text-[#070A0D] font-bold"
+                className="btn-future-solid font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 font-bold"
               >
                 {t.ctaEnter} ↓
               </button>
@@ -75,7 +75,7 @@ export default function Hero() {
                 href={IDENTITY.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 border border-[#F1F0EB]/30 text-[#F1F0EB] hover:border-[#F2B66D] hover:text-[#F2B66D] transition-colors duration-300"
+                className="btn-future font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5"
               >
                 {t.ctaCv}
               </a>

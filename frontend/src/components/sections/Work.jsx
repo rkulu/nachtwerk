@@ -58,7 +58,7 @@ function ProjectCard({ p, flip }) {
           href={p.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 mt-7 font-hud text-[11px] tracking-[0.2em] uppercase text-[#070A0D] bg-[#F2B66D] hover:bg-[#55C8D5] px-5 py-3 rounded-full transition-colors duration-300"
+          className="btn-future-solid inline-flex items-center gap-2 mt-7 font-hud text-[11px] tracking-[0.2em] uppercase px-5 py-3"
         >
           {isJournal ? t.readJournal : t.visitProject} ↗
           <span className="text-[9px] opacity-70">{p.urlLabel}</span>

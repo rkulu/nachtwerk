@@ -208,23 +208,84 @@ body {
   left: 130%;
 }
 
-/* button hover: fill sweep */
-.btn-sweep {
+/* futuristic outline button: corner brackets + sweep fill + glow */
+.btn-future {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  background: transparent;
+  border: 1px solid rgba(146, 156, 163, 0.5);
+  color: #f1f0eb;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-.btn-sweep::before {
+.btn-future::before,
+.btn-future::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: #55c8d5;
-  transform: translateX(-101%);
-  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f2b66d;
+  transition: all 0.35s cubic-bezier(0.65, 0, 0.35, 1);
   z-index: -1;
 }
-.btn-sweep:hover::before {
-  transform: translateX(0);
+.btn-future::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.btn-future::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+.btn-future:hover {
+  border-color: rgba(242, 182, 109, 0.9);
+  box-shadow: 0 0 24px rgba(242, 182, 109, 0.18), inset 0 0 12px rgba(242, 182, 109, 0.06);
+  color: #f2b66d;
+}
+.btn-future:hover::before,
+.btn-future:hover::after {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+}
+
+/* primary solid variant */
+.btn-future-solid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f2b66d;
+  color: #070a0d;
+  border: 1px solid #f2b66d;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.btn-future-solid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 1;
+}
+.btn-future-solid:hover {
+  box-shadow: 0 0 28px rgba(242, 182, 109, 0.4);
+}
+.btn-future-solid:hover::after {
+  left: 130%;
+}
+.btn-future-solid:active {
+  transform: scale(0.98);
+}
+
+/* skill panel: corner cut */
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
 /* link underline hover */
