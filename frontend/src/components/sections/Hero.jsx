@@ -51,27 +51,22 @@ export default function Hero() {
               <span className="w-8 h-[1px] bg-[#55C8D5]/70" />
               {t.heroKicker}
             </div>
-            <h1 className="font-display uppercase leading-[0.92] tracking-tight text-[clamp(2.7rem,8.5vw,6.5rem)] mt-5 text-[#F1F0EB]">
-              Ridwan
+            <h1 className="font-display tracking-tight text-[clamp(3rem,9vw,7rem)] leading-[0.95] mt-5">
+              <span className="font-display-bold text-[#F1F0EB]">RIDWAN</span>
               <br />
-              <span className="bg-gradient-to-r from-[#F2B66D] via-[#D5A66F] to-[#55C8D5] bg-clip-text text-transparent">
-                Y. Kulu
-              </span>
+              <span className="font-cinzel font-medium text-[#F2B66D] tracking-wide">Y. KULU</span>
             </h1>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-hud text-xs sm:text-sm tracking-[0.22em] uppercase">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-hud text-xs sm:text-sm tracking-[0.22em] uppercase">
               <span className="text-[#F2B66D]">{t.role1}</span>
-              <span className="text-[#34434B]">/</span>
+              <span className="text-[#55C8D5]">/</span>
               <span className="text-[#F2B66D]">{t.role2}</span>
             </div>
-            <p className="font-cinzel text-lg sm:text-2xl text-[#D5A66F] mt-6 tracking-wide">
-              BETWEEN CODE &amp; POWER
-            </p>
-            <p className="text-sm sm:text-base text-[#929CA3] max-w-xl mt-5 leading-relaxed">{t.heroLead}</p>
-            <div className="flex flex-wrap gap-4 mt-8">
+            <p className="text-sm sm:text-base text-[#929CA3] max-w-xl mt-6 leading-relaxed">{t.heroLead}</p>
+            <div className="flex flex-wrap gap-4 mt-9">
               <button
                 data-testid="hero-enter-complex-button"
                 onClick={enter}
-                className="font-hud text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 rounded-full bg-[#F2B66D] text-[#070A0D] hover:bg-[#55C8D5] transition-colors duration-300"
+                className="font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 bg-[#F2B66D] text-[#070A0D] font-bold hover:bg-[#55C8D5] transition-colors duration-300"
               >
                 {t.ctaEnter} ↓
               </button>
@@ -80,7 +75,7 @@ export default function Hero() {
                 href={IDENTITY.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-hud text-[11px] tracking-[0.22em] uppercase px-6 py-3.5 rounded-full border border-[#34434B] text-[#F1F0EB] hover:border-[#F2B66D] hover:text-[#F2B66D] transition-colors duration-300"
+                className="font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 border border-[#F1F0EB]/30 text-[#F1F0EB] hover:border-[#F2B66D] hover:text-[#F2B66D] transition-colors duration-300"
               >
                 {t.ctaCv}
               </a>

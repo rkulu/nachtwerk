@@ -1,23 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Loader({ ready }) {
   const [progress, setProgress] = useState(0);
   const [hidden, setHidden] = useState(false);
-  const raf = useRef(0);
+  const [raf, setRaf] = useState(0);
 
   useEffect(() => {
     let p = 0;
     let last = performance.now();
+    let rafId;
     const tick = (now) => {
       const dt = now - last;
       last = now;
       p = Math.min(100, p + dt * 0.055);
       setProgress(Math.floor(p));
-      if (p < 100) raf.current = requestAnimationFrame(tick);
+      if (p < 100) rafId = requestAnimationFrame(tick);
       else setTimeout(() => setHidden(true), 500);
     };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   useEffect(() => {
@@ -37,19 +38,16 @@ export default function Loader({ ready }) {
       }`}
       style={{ visibility: hidden ? "hidden" : "visible" }}
     >
-      <div className="font-hud text-[10px] tracking-[0.4em] text-[#929CA3] uppercase mb-6">
-        Between Code &amp; Power — Night Shift
-      </div>
-      <div className="font-display text-5xl sm:text-6xl tracking-tight text-[#F1F0EB]">
+      <div className="font-display text-4xl sm:text-5xl tracking-tight text-[#F1F0EB]">
         Ridwan<span className="text-[#F2B66D]">Kulu</span>
       </div>
-      <div className="w-52 sm:w-64 mt-8 h-[3px] bg-[#34434B]/50 overflow-hidden">
+      <div className="w-48 sm:w-56 mt-7 h-[3px] bg-[#34434B]/50 overflow-hidden rounded-full">
         <div
-          className="h-full bg-[#F2B66D] transition-[width] duration-150 ease-out"
-          style={{ width: `${progress}%`, boxShadow: "0 0 12px rgba(242,182,109,.7)" }}
+          className="h-full bg-gradient-to-r from-[#F2B66D] to-[#55C8D5] transition-[width] duration-150 ease-out"
+          style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex items-center justify-between w-52 sm:w-64 mt-3 font-hud text-[10px] tracking-[0.25em] text-[#929CA3]">
+      <div className="flex items-center justify-between w-48 sm:w-56 mt-3 font-hud text-[10px] tracking-[0.25em] text-[#929CA3]">
         <span>LOADING COMPLEX</span>
         <span className="text-[#55C8D5]" data-testid="loader-progress">{progress}%</span>
       </div>
