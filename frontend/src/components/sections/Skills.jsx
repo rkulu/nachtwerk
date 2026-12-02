@@ -59,7 +59,7 @@ export default function Skills() {
                 <h3 className="font-display-bold text-xl sm:text-2xl text-[#F1F0EB] leading-snug mb-6">{g.name}</h3>
                 <div className="space-y-5">
                   {g.items.map((item, i) => (
-                    <SkillRow key={item.name} item={item} delay={gi * 0.08 + i * 0.06} />
+                    <SkillBar key={item.name} item={item} delay={gi * 0.08 + i * 0.06} />
                   ))}
                 </div>
               </div>
@@ -69,8 +69,4 @@ export default function Skills() {
       </div>
     </section>
   );
-}
-
-function SkillRow({ item, delay }) {
-  return <SkillBar item={item} delay={delay} />;
 }
