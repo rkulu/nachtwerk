@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { CHAPTERS } from "@/data/portfolio";
 import { scrollState } from "@/lib/scrollState";
+import { useLang } from "@/lib/LangContext";
 
 export default function Rail({ chapter, onJump }) {
+  const { t } = useLang();
   const fill = useRef(null);
   const readout = useRef(null);
 
@@ -24,7 +26,7 @@ export default function Rail({ chapter, onJump }) {
       className="fixed right-5 xl:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-4"
     >
       <div className="font-hud text-[9px] tracking-[0.3em] text-[#929CA3]" style={{ writingMode: "vertical-rl" }}>
-        KEDALAMAN KOMPLEKS
+        {t.rail}
       </div>
       <div className="relative w-[2px] h-40 bg-[#34434B]/60">
         <div

@@ -38,11 +38,10 @@ export default function Loader({ ready }) {
       style={{ visibility: hidden ? "hidden" : "visible" }}
     >
       <div className="font-hud text-[10px] tracking-[0.4em] text-[#929CA3] uppercase mb-6">
-        Nachtwerk — Night Shift 02:40 WITA
+        Between Code &amp; Power — Night Shift
       </div>
-      <div className="font-display text-6xl sm:text-7xl font-black tracking-tight text-[#F1F0EB]">
-        NW
-        <span className="text-[#F2B66D]">.</span>
+      <div className="font-display text-5xl sm:text-6xl tracking-tight text-[#F1F0EB]">
+        Ridwan<span className="text-[#F2B66D]">Kulu</span>
       </div>
       <div className="w-52 sm:w-64 mt-8 h-[3px] bg-[#34434B]/50 overflow-hidden">
         <div
@@ -51,7 +50,7 @@ export default function Loader({ ready }) {
         />
       </div>
       <div className="flex items-center justify-between w-52 sm:w-64 mt-3 font-hud text-[10px] tracking-[0.25em] text-[#929CA3]">
-        <span>MEMUAT KOMPLEKS</span>
+        <span>LOADING COMPLEX</span>
         <span className="text-[#55C8D5]" data-testid="loader-progress">{progress}%</span>
       </div>
     </div>

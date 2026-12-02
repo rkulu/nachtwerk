@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "@/index.css";
 import { scrollState } from "@/lib/scrollState";
+import { LangProvider } from "@/lib/LangContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
@@ -68,24 +69,26 @@ function App() {
   };
 
   return (
-    <div className="relative bg-[#070A0D]">
-      <Loader ready={sceneReady} />
-      <ErrorBoundary fallback={null}>
-        <PowerPlantCanvas onReady={() => setSceneReady(true)} />
-      </ErrorBoundary>
-      <div className="vignette" />
-      <div className="grain-overlay" />
-      <Nav chapter={chapter} onJump={jump} />
-      <Rail chapter={chapter} onJump={jump} />
-      <main className="relative z-10">
-        <Hero />
-        <Operator />
-        <Skills />
-        <Work />
-        <Journey />
-        <Afterlight />
-      </main>
-    </div>
+    <LangProvider>
+      <div className="relative bg-[#070A0D]">
+        <Loader ready={sceneReady} />
+        <ErrorBoundary fallback={null}>
+          <PowerPlantCanvas onReady={() => setSceneReady(true)} />
+        </ErrorBoundary>
+        <div className="vignette" />
+        <div className="grain-overlay" />
+        <Nav chapter={chapter} onJump={jump} />
+        <Rail chapter={chapter} onJump={jump} />
+        <main className="relative z-10">
+          <Hero />
+          <Operator />
+          <Skills />
+          <Work />
+          <Journey />
+          <Afterlight />
+        </main>
+      </div>
+    </LangProvider>
   );
 }
 

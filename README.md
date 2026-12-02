@@ -13,11 +13,11 @@ The visitor explores a procedurally-built coal-fired steam power plant (PLTU) at
 
 ## Highlights
 
-- Fully procedural power plant: boiler tower, aviation-striped chimney, cooling tower, turbine hall, substation, pipe rack, tanks, conveyor, sodium street lamps
+- Fully procedural power plant: boiler tower, aviation-striped chimney, cooling tower (lathe geometry), turbine hall, substation with transformers, pipe rack, tanks, conveyor, sodium street lamps
 - Canvas-generated industrial textures (concrete grunge, corrugated siding, riveted panels, hazard stripes)
-- Scroll-driven cinematic camera with desktop & mobile paths
+- Scroll-driven cinematic camera with desktop & mobile paths, damped easing
 - Steam particle plumes, blinking aviation beacons, gradient night sky shader, bloom post-processing (desktop)
-- WebGL fallback, reduced-motion support, mobile quality tier
+- WebGL detection + photographic fallback, reduced-motion support, mobile quality tier
 
 ## Stack
 
