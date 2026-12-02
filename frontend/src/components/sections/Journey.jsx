@@ -21,19 +21,24 @@ export default function Journey() {
           <div className="absolute left-[5px] top-2 bottom-2 w-[2px] timeline-line" />
           {JOURNEY.map((j, i) => (
             <Reveal key={j.year} delay={i * 0.05}>
-              <div className="relative mb-12 last:mb-0" data-testid={`timeline-node-${j.year}`}>
+              <div className={`journey-item relative mb-12 last:mb-0 ${j.current ? "journey-item--current" : ""}`} data-testid={`timeline-node-${j.year}`}>
                 <div
-                  className={`absolute -left-9 sm:-left-12 top-1.5 w-3 h-3 rotate-45 border-2 ${
+                  className={`journey-node absolute -left-9 sm:-left-12 top-5 w-3 h-3 rotate-45 border-2 ${
                     j.current ? "bg-[#F2B66D] border-[#F2B66D]" : "bg-[#070A0D] border-[#929CA3]/70"
                   }`}
                   style={{ boxShadow: j.current ? "0 0 10px rgba(242,182,109,.8)" : "none" }}
                 />
-                <span className={`font-hud text-xs tracking-[0.25em] ${j.current ? "text-[#F2B66D]" : "text-[#55C8D5]"}`}>
-                  {j.period}
-                </span>
-                <h3 className="font-display-bold text-xl sm:text-2xl text-[#F1F0EB] mt-2.5">{j.title}</h3>
-                <div className="text-xs sm:text-sm text-[#D5A66F] mt-1">{j.org}</div>
-                <p className="text-sm text-[#929CA3] mt-2.5 leading-relaxed">{j.detail[lang]}</p>
+                <div className="journey-item__card p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className={`font-hud text-xs tracking-[0.25em] ${j.current ? "text-[#F2B66D]" : "text-[#55C8D5]"}`}>
+                      {j.period[lang] || j.period}
+                    </span>
+                    {j.current && <span className="journey-current font-hud text-[8px] tracking-[0.18em] text-[#48C774] uppercase">{t.jyCurrent}</span>}
+                  </div>
+                  <h3 className="font-display-bold text-xl sm:text-2xl text-[#F1F0EB] mt-2.5">{j.title[lang] || j.title}</h3>
+                  <div className="text-xs sm:text-sm text-[#D5A66F] mt-1">{j.org[lang] || j.org}</div>
+                  <p className="text-sm text-[#929CA3] mt-2.5 leading-relaxed">{j.detail[lang]}</p>
+                </div>
               </div>
             </Reveal>
           ))}

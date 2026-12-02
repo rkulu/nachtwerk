@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
-import { CHAPTERS } from "@/data/portfolio";
+import { CHAPTERS, chapterLabel } from "@/data/portfolio";
 import { scrollState } from "@/lib/scrollState";
 import { useLang } from "@/lib/LangContext";
 
 export default function Rail({ chapter, onJump }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const fill = useRef(null);
   const readout = useRef(null);
 
@@ -28,12 +28,8 @@ export default function Rail({ chapter, onJump }) {
       <div className="font-hud text-[9px] tracking-[0.3em] text-[#929CA3]" style={{ writingMode: "vertical-rl" }}>
         {t.rail}
       </div>
-      <div className="relative w-[2px] h-40 bg-[#34434B]/60">
-        <div
-          ref={fill}
-          className="absolute inset-0 bg-[#55C8D5] origin-top"
-          style={{ transform: "scaleY(0)", boxShadow: "0 0 8px rgba(85,200,213,.8)" }}
-        />
+      <div className="rail__track">
+        <div ref={fill} className="rail__fill" style={{ transform: "scaleY(0)" }} />
       </div>
       <div className="font-hud text-[10px] text-[#F2B66D]" ref={readout} data-testid="rail-readout">
         01 / 06
@@ -44,13 +40,17 @@ export default function Rail({ chapter, onJump }) {
             key={c.n}
             data-testid={`rail-chapter-${c.n}-button`}
             onClick={() => onJump(i)}
-            title={`${c.n} — ${c.slug}`}
-            className={`w-2 h-2 rotate-45 border transition-all duration-300 ${
-              chapter === i
-                ? "bg-[#F2B66D] border-[#F2B66D]"
-                : "bg-transparent border-[#929CA3]/60 hover:border-[#55C8D5] hover:bg-[#55C8D5]/30"
-            }`}
-          />
+            title={`${c.n} — ${chapterLabel(lang, i)}`}
+            aria-label={`${c.n} — ${chapterLabel(lang, i)}`}
+            aria-current={chapter === i ? "step" : undefined}
+            className={`rail__dot ${chapter === i ? "is-active" : ""}`}
+          >
+            <span className="rail__dot-shape" />
+            <span className="rail__tip font-hud">
+              <i>{c.n}</i>
+              {chapterLabel(lang, i)}
+            </span>
+          </button>
         ))}
       </div>
     </div>

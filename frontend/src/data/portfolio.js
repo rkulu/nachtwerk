@@ -79,7 +79,7 @@ export const PROJECTS = [
     features: ["Series catalog", "Chapter browsing", "Mobile-friendly reader", "SEO & analytics"],
     image: "/nachtwerk/komik.png",
     url: "https://komik.rkulu.my.id",
-    urlLabel: "komik.rkulu.my.id",
+    urlLabel: " ",
   },
   {
     id: "fuzzy-ispa",
@@ -96,15 +96,15 @@ export const PROJECTS = [
     features: ["Fuzzy inference system", "Android-based diagnosis", "Acute respiratory infection (ISPA) focus"],
     image: "/nachtwerk/publication-ispa.svg",
     url: "https://djournals.com/klik/article/view/2014",
-    urlLabel: "djournals.com/klik",
+    urlLabel: " ",
   },
 ];
 
 export const JOURNEY = [
   {
     year: "2025",
-    period: "2025 — Present",
-    title: "Operator DCS (Turbine)",
+    period: { en: "2025 — Present", id: "2025 — Sekarang" },
+    title: { en: "DCS Operator (Turbine)", id: "Operator DCS (Turbin)" },
     org: "PT. Shandong Licun Power Plant and Technology · PLTU Sulbagut-1 · 2×50 MW",
     detail: {
       en: "Monitoring steam pressure & temperature, rotor speed, vibration, and bearing temperature. Running startups, shutdowns, and load changes per SOP; responding to alarms; writing operation logs and shift handover reports.",
@@ -114,8 +114,8 @@ export const JOURNEY = [
   },
   {
     year: "2019",
-    period: "2019 — 2023",
-    title: "S1 Sistem Informasi",
+    period: { en: "2019 — 2023", id: "2019 — 2023" },
+    title: { en: "B.Sc. Information Systems", id: "S1 Sistem Informasi" },
     org: "Universitas Ichsan Gorontalo Utara (UIGU) · GPA 3.57 / 4.00",
     detail: {
       en: "Completed a Bachelor of Information Systems, focused on software development, databases, and systems analysis.",
@@ -125,8 +125,8 @@ export const JOURNEY = [
   {
     year: "2016",
     period: "2016 — 2019",
-    title: "SMA Negeri 1 Telaga Biru",
-    org: "Science track",
+    title: { en: "SMA Negeri 1 Telaga Biru", id: "SMA Negeri 1 Telaga Biru" },
+    org: { en: "Science track", id: "Jurusan IPA" },
     detail: {
       en: "Senior high school at SMA Negeri 1 Telaga Biru, science major.",
       id: "Sekolah menengah atas di SMA Negeri 1 Telaga Biru, jurusan IPA.",
@@ -135,8 +135,8 @@ export const JOURNEY = [
   {
     year: "2013",
     period: "2013 — 2016",
-    title: "SMP Negeri 2 Telaga Biru",
-    org: "Junior High School",
+    title: { en: "SMP Negeri 2 Telaga Biru", id: "SMP Negeri 2 Telaga Biru" },
+    org: { en: "Junior High School", id: "Sekolah Menengah Pertama" },
     detail: {
       en: "Junior high school at SMP Negeri 2 Telaga Biru.",
       id: "Sekolah menengah pertama di SMP Negeri 2 Telaga Biru.",
@@ -145,8 +145,8 @@ export const JOURNEY = [
   {
     year: "2007",
     period: "2007 — 2013",
-    title: "SD Negeri 8 Telaga Biru",
-    org: "Elementary School",
+    title: { en: "SD Negeri 8 Telaga Biru", id: "SD Negeri 8 Telaga Biru" },
+    org: { en: "Elementary School", id: "Sekolah Dasar" },
     detail: {
       en: "Elementary school at SD Negeri 8 Telaga Biru.",
       id: "Sekolah dasar di SD Negeri 8 Telaga Biru.",
@@ -162,6 +162,17 @@ export const CHAPTERS = [
   { n: "05", slug: "The Journey", id: "ch-05" },
   { n: "06", slug: "Afterlight", id: "ch-06" },
 ];
+
+export const CHAPTERS_ID = [
+  { n: "01", slug: "Gerbang", id: "ch-01" },
+  { n: "02", slug: "Sang Operator", id: "ch-02" },
+  { n: "03", slug: "Perangkat", id: "ch-03" },
+  { n: "04", slug: "Karya", id: "ch-04" },
+  { n: "05", slug: "Perjalanan", id: "ch-05" },
+  { n: "06", slug: "Senja", id: "ch-06" },
+];
+
+export const chapterLabel = (lang, i) => (lang === "id" ? CHAPTERS_ID : CHAPTERS)[i]?.slug ?? CHAPTERS[i].slug;
 
 export const DUTIES = {
   en: [
@@ -189,6 +200,7 @@ export const T = {
     navTag: "Backend Developer — Portfolio",
     lang: "EN",
     heroKicker: "Portfolio / 2026 — Open to collaboration",
+    heroWords: ["Backend Developer", "DCS Turbine Operator"],
     role1: "Backend Developer",
     role2: "DCS Turbine Operator",
     heroLead:
@@ -198,6 +210,9 @@ export const T = {
     scroll: "Scroll to enter",
     sysOnline: "SYS ONLINE",
     rail: "COMPLEX DEPTH",
+    unitName: "Unit 01 // Steam Turbine",
+    unitPlant: "PLTU Sulbagut-1 · 2×50 MW",
+    unitLiveLabel: "Telemetry link",
     telemetryTitle: "Unit 01 — Steam Turbine",
     telemetryLive: "LIVE",
     tFreq: "Frequency",
@@ -205,9 +220,33 @@ export const T = {
     tRpm: "Rotor Speed",
     tVib: "Vibration",
     tTime: "Local Time",
+    tLatency: "Latency",
+    latencyUnit: "ms",
     telemetryNote: "* Simulated readout — not real operational data",
     opKicker: "02 — Behind the power",
     opTitle: "The Operator",
+    opPhotoHint: "Hover to scan",
+    opPhotoScan: "Scanning",
+    opPhotoPortrait: "Portrait reveal",
+    opPhotoDuty: "On duty // PLTU Sulbagut-1",
+    opPhotoCaption: "Directional image reveal",
+    opDirs: { left: "Left", right: "Right", up: "Up", down: "Down" },
+    tkModules: "modules loaded",
+    tkSubsystems: "subsystems",
+    tkFoot: "Readiness",
+    tkMod: "MOD",
+    wkCases: "case files",
+    wkPeriod: "2024 — present",
+    wkOpen: "Open ↗",
+    jyCurrent: "Current // Active",
+    connectEyebrow: "Network // Open channel",
+    connectLine: "Direct line",
+    connectElsewhere: "Elsewhere // Find me",
+    connectTop: "Top",
+    afSigName: "Ridwan Y. Kulu",
+    brandNacht: "Nachtwerk / 2026",
+    footerTagline: "Between Code",
+    footerTagline2: "Power",
     opLead:
       "I am an Information Systems graduate and DCS Turbine Operator at PLTU Sulbagut-1. Beyond operations, I build APIs, databases, and automation solutions with Docker and CI/CD.",
     opBody:
@@ -215,6 +254,7 @@ export const T = {
     opBody2:
       "I currently work as a DCS (Turbine) Operator at PLTU Sulbagut-1, monitoring and controlling turbine operations through the DCS — while deepening my practice in APIs, databases, DevOps, Docker, and CI/CD.",
     opLocLabel: "Based in",
+    locationValue: "Gorontalo, Indonesia",
     opPhotoTag: "ON DUTY // PLTU SULBAGUT-1",
     tkKicker: "03 — The tools behind the system",
     tkTitle: "The Toolkit",
@@ -238,28 +278,56 @@ export const T = {
     footerCrafted: "Crafted with care",
   },
   id: {
-    navTag: "Backend Developer — Portfolio",
+    navTag: "Backend Developer — Portofolio",
     lang: "ID",
-    heroKicker: "Portfolio / 2026 — Terbuka untuk kolaborasi",
+    heroKicker: "Portofolio / 2026 — Terbuka untuk kolaborasi",
+    heroWords: ["Backend Developer", "Operator Turbin DCS"],
     role1: "Backend Developer",
     role2: "Operator Turbin DCS",
     heroLead:
-      "Lulusan Sistem Informasi dan Operator Turbin DCS di PLTU Sulbagut-1. Di luar operasi pembangkit, saya membangun API, database, dan solusi otomasi dengan Docker dan CI/CD.",
+      "Lulusan Sistem Informasi dan saat ini bekerja sebagai Operator Turbin DCS di PLTU Sulbagut-1. Di luar operasi pembangkit, saya membangun API, database, dan solusi otomasi dengan Docker dan CI/CD.",
     ctaEnter: "Masuk ke Kompleks",
     ctaCv: "Unduh CV",
     scroll: "Scroll untuk masuk",
     sysOnline: "SYS ONLINE",
     rail: "KEDALAMAN KOMPLEKS",
-    telemetryTitle: "Unit 01 — Steam Turbine",
+    unitName: "Unit 01 // Turbin Uap",
+    unitPlant: "PLTU Sulbagut-1 · 2×50 MW",
+    unitLiveLabel: "Tautan telemetri",
+    telemetryTitle: "Unit 01 — Turbin Uap",
     telemetryLive: "LIVE",
     tFreq: "Frekuensi",
     tLoad: "Beban",
     tRpm: "Kecepatan Rotor",
     tVib: "Vibrasi",
     tTime: "Jam Lokal",
-    telemetryNote: "* Readout simulasi — bukan data operasi riil",
+    tLatency: "Latensi",
+    latencyUnit: "ms",
+    telemetryNote: "* Pembacaan simulasi — bukan data operasi riil",
     opKicker: "02 — Di balik daya",
     opTitle: "The Operator",
+    opPhotoHint: "Arahkan kursor untuk memindai",
+    opPhotoScan: "Memindai",
+    opPhotoPortrait: "Potret terbuka",
+    opPhotoDuty: "Bertugas // PLTU Sulbagut-1",
+    opPhotoCaption: "Pengungkapan gambar mengikuti arah",
+    opDirs: { left: "Kiri", right: "Kanan", up: "Atas", down: "Bawah" },
+    tkModules: "modul dimuat",
+    tkSubsystems: "subsistem",
+    tkFoot: "Kesiapan",
+    tkMod: "MOD",
+    wkCases: "berkas proyek",
+    wkPeriod: "2024 — sekarang",
+    wkOpen: "Buka ↗",
+    jyCurrent: "Sekarang // Aktif",
+    connectEyebrow: "Jaringan // Kanal terbuka",
+    connectLine: "Jalur langsung",
+    connectElsewhere: "Tempat lain // Temukan saya",
+    connectTop: "Atas",
+    afSigName: "Ridwan Y. Kulu",
+    brandNacht: "Nachtwerk / 2026",
+    footerTagline: "Antara Kode",
+    footerTagline2: "Daya",
     opLead:
       "Saya lulusan Sistem Informasi dan Operator Turbin DCS di PLTU Sulbagut-1. Di luar operasi, saya membangun API, database, dan solusi otomasi dengan Docker dan CI/CD.",
     opBody:
@@ -267,6 +335,7 @@ export const T = {
     opBody2:
       "Saat ini saya bekerja sebagai DCS (Turbine) Operator di PLTU Sulbagut-1 — memantau dan mengontrol operasi turbin melalui DCS, sembari memperdalam praktik API, database, DevOps, Docker, dan CI/CD.",
     opLocLabel: "Berbasis di",
+    locationValue: "Gorontalo, Indonesia",
     opPhotoTag: "BERTUGAS // PLTU SULBAGUT-1",
     tkKicker: "03 — Perangkat di balik sistem",
     tkTitle: "The Toolkit",
@@ -287,6 +356,6 @@ export const T = {
     afSub: "Saluran terbuka — biasanya dibalas dalam sehari",
     afCv: "Unduh CV Lengkap",
     afOnline: "ONLINE",
-    footerCrafted: "Crafted with care",
+    footerCrafted: "Dibuat dengan sepenuh hati",
   },
 };

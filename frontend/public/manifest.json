@@ -1,0 +1,18 @@
+{
+  "short_name": "Ridwan Kulu",
+  "name": "NACHTWERK — Ridwan Y. Kulu",
+  "description": "Portfolio of Ridwan Y. Kulu, backend developer and DCS turbine operator in Gorontalo, Indonesia.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#070A0D",
+  "background_color": "#070A0D",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/nachtwerk/card-front.png",
+      "sizes": "800x1130",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

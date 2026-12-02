@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { CHAPTERS } from "@/data/portfolio";
+import { CHAPTERS, chapterLabel } from "@/data/portfolio";
+import { useLang } from "@/lib/LangContext";
 import LangToggle from "./LangToggle";
 
 export default function Nav({ chapter, onJump }) {
   const [scrolled, setScrolled] = useState(false);
+  const { lang, t } = useLang();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -33,7 +35,7 @@ export default function Nav({ chapter, onJump }) {
           </span>
         </button>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-7" aria-label={t.navTag}>
           {CHAPTERS.map((c, i) => (
             <button
               key={c.n}
@@ -44,7 +46,7 @@ export default function Nav({ chapter, onJump }) {
               }`}
             >
               <span className={`mr-1.5 ${chapter === i ? "text-[#F2B66D]" : "text-[#34434B]"}`}>{c.n}</span>
-              {c.slug}
+              {chapterLabel(lang, i)}
               <span
                 className={`absolute left-0 -bottom-[1px] h-[2px] bg-[#F2B66D] transition-all duration-300 ${
                   chapter === i ? "w-full" : "w-0"

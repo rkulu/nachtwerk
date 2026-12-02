@@ -8,60 +8,57 @@ function ProjectCard({ p, flip }) {
   return (
     <div
       data-testid={`project-card-${p.id}`}
-      className="hud-panel grid lg:grid-cols-12 overflow-hidden rounded-2xl hover:border-[#F2B66D]/60 transition-colors duration-300"
+      className="project-card hud-panel"
     >
       <a
         href={p.url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`sheen lg:col-span-5 bg-[#0B1117] flex items-center justify-center p-10 sm:p-14 border-b lg:border-b-0 border-[#34434B]/50 min-h-[220px] ${
-          flip ? "lg:order-2 lg:border-l" : "lg:border-r"
-        }`}
+        className={`project-card__media sheen ${flip ? "is-flip" : ""}`}
         data-testid={`project-image-${p.id}`}
+        aria-label={`${p.name} — ${isJournal ? t.readJournal : t.visitProject}`}
       >
         <img
           src={p.image}
           alt={p.name}
-          className="max-h-44 sm:max-h-52 w-auto object-contain drop-shadow-[0_10px_30px_rgba(242,182,109,0.15)] transition-transform duration-500 hover:scale-105"
+          className="project-card__img"
           loading="lazy"
         />
+        <span className="project-card__open font-hud" aria-hidden="true">{t.wkOpen}</span>
       </a>
-      <div className="lg:col-span-7 p-6 sm:p-9">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-hud text-[10px] tracking-[0.25em] uppercase">
-          <span className="text-[#F2B66D] text-3xl font-display-bold">{p.num}</span>
-          <span className="text-[#55C8D5] border border-[#55C8D5]/40 px-2.5 py-1 rounded-full">{p.category}</span>
-          <span className="text-[#929CA3]">{p.period}</span>
+      <div className="project-card__content">
+        <div className="project-card__meta font-hud">
+          <span className="project-card__number" aria-hidden="true">{p.num}</span>
+          <span className="project-card__category">{p.category}</span>
+          <span className="project-card__sep" aria-hidden="true" />
+          <span className="project-card__period">{p.period}</span>
         </div>
-        <h3 className="font-display-bold text-2xl sm:text-3xl text-[#F1F0EB] mt-4">{p.name}</h3>
-        <div className="font-cinzel text-sm text-[#D5A66F] mt-1 tracking-wide">{p.subtitle}</div>
-        <p className="text-sm sm:text-base text-[#929CA3] mt-4 leading-relaxed">{p.desc[lang]}</p>
-        <div className="flex flex-wrap gap-2 mt-5">
+        <h3 className="project-card__title font-display-bold">{p.name}</h3>
+        <div className="project-card__subtitle font-cinzel">{p.subtitle}</div>
+        <p className="project-card__desc">{p.desc[lang]}</p>
+        <div className="project-card__tech">
           {p.tech.map((tc) => (
-            <span
-              key={tc}
-              className="font-hud text-[10px] tracking-[0.15em] text-[#F1F0EB] bg-[#34434B]/50 px-2.5 py-1.5 rounded-md"
-            >
-              {tc}
-            </span>
+            <span key={tc} className="project-card__chip font-hud">{tc}</span>
           ))}
         </div>
-        <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mt-5">
+        <ul className="project-card__features">
           {p.features.map((f) => (
-            <div key={f} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#929CA3]">
-              <span className="w-1 h-1 bg-[#F2B66D] rotate-45 shrink-0" />
+            <li key={f}>
+              <span className="project-card__bullet" aria-hidden="true" />
               {f}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
         <a
           data-testid={`project-link-${p.id}`}
           href={p.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-future-solid inline-flex items-center gap-2 mt-7 font-hud text-[11px] tracking-[0.2em] uppercase px-5 py-3"
+          className="project-card__cta font-hud"
         >
-          {isJournal ? t.readJournal : t.visitProject} ↗
-          <span className="text-[9px] opacity-70">{p.urlLabel}</span>
+          <span className="project-card__ctalabel">{isJournal ? t.readJournal : t.visitProject}</span>
+          <span className="project-card__ctaurl">{p.urlLabel}</span>
+          <span aria-hidden="true" className="project-card__ctaarrow">↗</span>
         </a>
       </div>
     </div>
@@ -71,18 +68,28 @@ function ProjectCard({ p, flip }) {
 export default function Work() {
   const { t } = useLang();
   return (
-    <section id="ch-04" data-testid="chapter-04" className="relative py-[22vh]">
+    <section id="ch-04" data-testid="chapter-04" className="relative py-[20vh] sm:py-[22vh]">
       <div className="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14">
         <Reveal>
           <div className="font-hud text-[10px] tracking-[0.35em] text-[#55C8D5] uppercase flex items-center gap-3">
             <span className="text-[#F2B66D]">04</span> — {t.wkKicker.split("— ")[1] || t.wkKicker}
           </div>
-          <h2 className="font-display uppercase tracking-tight text-3xl sm:text-4xl lg:text-6xl text-[#F1F0EB] mt-4">
-            Selected <span className="text-[#F2B66D]">Work</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[#929CA3] mt-4 max-w-2xl leading-relaxed">{t.wkLead}</p>
+          <div className="flex flex-wrap items-end justify-between gap-6 mt-4">
+            <h2 className="font-display uppercase tracking-tight text-3xl sm:text-4xl lg:text-6xl text-[#F1F0EB]">
+              Selected <span className="text-[#F2B66D]">Work</span>
+            </h2>
+            <div className="work-meta font-hud text-[9px] tracking-[0.2em] uppercase">
+              <span className="text-[#F2B66D]">{String(PROJECTS.length).padStart(2, "0")}</span>
+              <span className="text-[#687078]">{t.wkCases}</span>
+              <span className="work-meta__dot" />
+              <span className="text-[#687078]">{t.wkPeriod}</span>
+            </div>
+          </div>
+          <div className="work-rule" />
+          <p className="text-sm sm:text-base text-[#929CA3] mt-5 max-w-2xl leading-relaxed">{t.wkLead}</p>
         </Reveal>
-        <div className="space-y-8 mt-12">
+
+        <div className="work-list mt-12">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.id} delay={0.05}>
               <ProjectCard p={p} flip={i % 2 === 1} />

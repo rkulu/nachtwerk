@@ -1,102 +1,101 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Reveal from "../Reveal";
 import { IDENTITY } from "@/data/portfolio";
 import { useLang } from "@/lib/LangContext";
 
+const DIRS = ["left", "right", "up", "down"];
+
 function RevealPhoto() {
-  const wrap = useRef(null);
-  const canvasRef = useRef(null);
-  const [mode, setMode] = useState("work"); // "work" | "formal"
+  const { t } = useLang();
+  const previous = useRef({ x: 50, y: 50 });
+  const [pointer, setPointer] = useState({ x: 50, y: 50 });
+  const [direction, setDirection] = useState("right");
+  const [hovering, setHovering] = useState(false);
+  const [workPhoto, setWorkPhoto] = useState(IDENTITY.photo);
 
-  useEffect(() => {
-    const workImg = new Image();
-    workImg.src = IDENTITY.photo;
-    const formalImg = new Image();
-    formalImg.src = "/nachtwerk/ridwan-kulu.png";
+  const onPointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+    const dx = x - previous.current.x;
+    const dy = y - previous.current.y;
+    const nextDirection = Math.abs(dx) >= Math.abs(dy)
+      ? dx >= 0 ? "right" : "left"
+      : dy >= 0 ? "down" : "up";
 
-    let blobs = [];
-    const NUM = 26;
-    const init = () => {
-      const el = wrap.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const size = 200;
-      canvasRef.current.width = rect.width;
-      canvasRef.current.height = rect.height;
-      const cell = Math.ceil(rect.width / NUM);
-      blobs = [];
-      for (let y = 0; y < Math.ceil(rect.height / cell); y++) {
-        for (let x = 0; x < NUM; x++) {
-          blobs.push({ x: x * cell, y: y * cell, s: cell, a: 0 });
-        }
-      }
-      draw();
-    };
+    previous.current = { x, y };
+    setPointer({ x, y });
+    if (Math.abs(dx) + Math.abs(dy) > 0.4) setDirection(nextDirection);
+  };
 
-    const draw = () => {
-      const c = canvasRef.current;
-      if (!c) return;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0, 0, c.width, c.height);
-      const img = mode === "work" ? workImg : formalImg;
-      const iw = img.naturalWidth || img.width;
-      const ih = img.naturalHeight || img.height;
-      if (!iw || !ih) return;
-      const scale = Math.max(c.width / iw, c.height / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = (c.width - dw) / 2;
-      const dy = (c.height - dh) / 2;
-      ctx.globalAlpha = 0.15;
-      ctx.drawImage(img, dx, dy, dw, dh);
-      ctx.globalAlpha = 1;
-      blobs.forEach((b) => {
-        if (b.a <= 0) return;
-        ctx.globalAlpha = b.a;
-        ctx.drawImage(img, b.x, b.y, b.s, b.s, b.x, b.y, b.s, b.s);
-      });
-      ctx.globalAlpha = 1;
-    };
+  const onPointerEnter = () => {
+    setHovering(true);
+    previous.current = pointer;
+  };
 
-    const onMove = (e) => {
-      const rect = wrap.current.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      blobs.forEach((b) => {
-        const cx = b.x + b.s / 2;
-        const cy = b.y + b.s / 2;
-        const d = Math.hypot(cx - mx, cy - my);
-        b.a = Math.max(0, 1 - d / 120);
-      });
-      draw();
-    };
-
-    init();
-    const el = wrap.current;
-    el.addEventListener("mousemove", onMove);
-    el.addEventListener("mouseleave", () => { blobs.forEach(b => b.a = 0); draw(); });
-    window.addEventListener("resize", init);
-    return () => {
-      el.removeEventListener("mousemove", onMove);
-      window.removeEventListener("resize", init);
-    };
-  }, [mode]);
+  const onPointerLeave = () => {
+    setHovering(false);
+    setPointer({ x: 50, y: 50 });
+    previous.current = { x: 50, y: 50 };
+  };
 
   return (
     <div
-      ref={wrap}
       data-testid="operator-photo-reveal"
-      onClick={() => setMode((m) => (m === "work" ? "formal" : "work"))}
-      className="relative max-w-sm lg:ml-auto cursor-pointer select-none"
-      title="Click to switch photo"
+      onPointerMove={onPointerMove}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      className="operator-photo relative max-w-sm lg:ml-auto cursor-crosshair select-none"
+      title={t.opPhotoHint}
     >
-      <canvas ref={canvasRef} className="w-full aspect-[4/5] block rounded-xl" />
-      <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-[#070A0D]/70 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-        <span className="font-display-bold text-lg text-[#F1F0EB]">Ridwan Kulu</span>
-        <span className="font-hud text-[8px] tracking-[0.2em] text-[#F2B66D] uppercase bg-[#070A0D]/70 backdrop-blur px-2.5 py-1.5 rounded-full border border-[#F2B66D]/40">
-          {mode === "work" ? "ON DUTY // PLTU SULBAGUT-1" : "FORMAL PORTRAIT"}
+      <span className="operator-photo__hudcorner operator-photo__hudcorner--tl" aria-hidden="true" />
+      <span className="operator-photo__hudcorner operator-photo__hudcorner--tr" aria-hidden="true" />
+      <span className="operator-photo__hudcorner operator-photo__hudcorner--bl" aria-hidden="true" />
+      <span className="operator-photo__hudcorner operator-photo__hudcorner--br" aria-hidden="true" />
+
+      <div className="relative aspect-[4/5] overflow-hidden border border-[#34434B] bg-[#101820] shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+        <img
+          src={workPhoto}
+          onError={() => setWorkPhoto("/nachtwerk/card-front.png")}
+          alt="Ridwan Kulu on duty"
+          className="operator-photo__base absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <img
+          src="/nachtwerk/ridwan-kulu.png"
+          alt="Ridwan Kulu formal portrait"
+          className="operator-photo__reveal absolute inset-0 h-full w-full object-contain object-center"
+          style={{
+            transform: "scale(1.14) translateY(-1.5%)",
+            clipPath: hovering
+              ? `circle(38% at ${pointer.x}% ${pointer.y}%)`
+              : `circle(0% at ${pointer.x}% ${pointer.y}%)`,
+          }}
+        />
+        <div className="operator-photo__shade absolute inset-0 pointer-events-none" />
+        <div className="operator-photo__scanline absolute left-0 right-0 pointer-events-none" style={{ top: `${pointer.y}%` }} aria-hidden="true" />
+
+        <span className="operator-photo__dirs" aria-hidden="true">
+          {DIRS.map((d) => (
+            <i key={d} className={`operator-photo__dir operator-photo__dir--${d} ${direction === d && hovering ? "is-on" : ""}`} />
+          ))}
         </span>
+
+        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 pointer-events-none">
+          <div className="operator-photo__id">
+            <span className="operator-photo__name font-display-bold block">Ridwan Kulu</span>
+            <span className="operator-photo__state font-hud uppercase block">
+              {hovering ? `${t.opPhotoScan} // ${t.opDirs[direction]}` : t.opPhotoHint}
+            </span>
+          </div>
+          <span className="operator-photo__tag font-hud uppercase">
+            {hovering ? t.opPhotoPortrait : t.opPhotoDuty}
+          </span>
+        </div>
+      </div>
+
+      <div className="operator-photo__legend font-hud">
+        <span className="uppercase">{t.opPhotoCaption}</span>
+        <span className="operator-photo__legenddir uppercase">{t.opDirs[direction]}</span>
       </div>
     </div>
   );
@@ -109,7 +108,7 @@ export default function Operator() {
     <section id="ch-02" data-testid="chapter-02" className="relative h-[230vh]">
       <div className="lg:sticky lg:top-0 lg:h-screen flex items-center">
         <div className="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14 py-28 w-full">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <Reveal>
                 <div className="font-hud text-[10px] tracking-[0.35em] text-[#55C8D5] uppercase flex items-center gap-3">
@@ -122,15 +121,15 @@ export default function Operator() {
                 <p className="text-sm sm:text-base text-[#929CA3] mt-4 max-w-2xl leading-relaxed">{t.opBody}</p>
                 <p className="text-sm sm:text-base text-[#929CA3] mt-4 max-w-2xl leading-relaxed">{t.opBody2}</p>
               </Reveal>
-              <Reveal delay={0.15}>
-                <div className="mt-10 max-w-2xl border-l-2 border-[#F2B66D] pl-5" data-testid="operator-location">
-                  <span className="hud-label">{t.opLocLabel}</span>
-                  <div className="font-display-bold text-2xl sm:text-3xl text-[#F1F0EB] mt-1.5">
-                    {IDENTITY.location}
+
+              <Reveal delay={0.12}>
+                <div className="op-based" data-testid="operator-location">
+                  <span className="op-based__line" aria-hidden="true" />
+                  <div>
+                    <span className="op-based__k hud-label block">{t.opLocLabel}</span>
+                    <span className="op-based__v font-display-bold">{t.locationValue}</span>
                   </div>
-                  <div className="font-hud text-[10px] tracking-[0.25em] text-[#55C8D5] mt-2 uppercase">
-                    DCS (Turbine) Operator · PLTU Sulbagut-1
-                  </div>
+                  <span className="op-based__coords font-hud" aria-hidden="true">0.54° N · 123.06° E</span>
                 </div>
               </Reveal>
             </div>

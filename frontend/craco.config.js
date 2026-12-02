@@ -109,6 +109,22 @@ let webpackConfig = {
       '@': path.resolve(__dirname, 'src'),
     },
     configure: (webpackConfig) => {
+      // MediaPipe package ships a stale sourceMappingURL without its .map file.
+      // Skip only that dependency; keep source maps enabled for project code.
+      const sourceMapRule = webpackConfig.module?.rules?.find(
+        (rule) => rule?.loader?.includes("source-map-loader"),
+      );
+      if (sourceMapRule) {
+        sourceMapRule.options = {
+          ...(sourceMapRule.options || {}),
+          filterSourceMappingUrl: (url, resourcePath) => {
+            if (resourcePath.includes(`${path.sep}@mediapipe${path.sep}tasks-vision${path.sep}`)) {
+              return "skip";
+            }
+            return true;
+          },
+        };
+      }
 
       // Add ignored patterns to reduce watched directories
         webpackConfig.watchOptions = {
