@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Scientific publication cover</title>
+  <desc id="desc">Abstract academic illustration for a fuzzy logic and respiratory diagnosis research project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111019"/>
+      <stop offset="1" stop-color="#201d2b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1c77a"/>
+      <stop offset="1" stop-color="#b8894b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1260" cy="240" r="260" fill="#2dd4bf" opacity=".08"/>
+  <circle cx="1270" cy="250" r="170" fill="none" stroke="#f1c77a" stroke-width="2" opacity=".5"/>
+  <circle cx="1270" cy="250" r="95" fill="none" stroke="#2dd4bf" stroke-width="2" opacity=".6"/>
+  <path d="M1040 250h460M1270 20v460" stroke="#f1c77a" stroke-width="2" opacity=".2"/>
+  <path d="M120 760h1360" stroke="#f1c77a" stroke-width="3" opacity=".5"/>
+  <rect x="120" y="130" width="90" height="8" rx="4" fill="url(#gold)"/>
+  <text x="120" y="215" fill="#f1c77a" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="8">RESEARCH / 2024</text>
+  <text x="120" y="390" fill="#f7f1e6" font-family="Georgia, serif" font-size="78" font-weight="700">Fuzzy Logic</text>
+  <text x="120" y="480" fill="#f7f1e6" font-family="Georgia, serif" font-size="78" font-weight="700">Diagnosis System</text>
+  <text x="120" y="565" fill="#b9b2c2" font-family="Arial, sans-serif" font-size="30">Android-based acute respiratory infection analysis</text>
+  <text x="120" y="690" fill="#2dd4bf" font-family="monospace" font-size="24" letter-spacing="3">KLIK · VOL. 5 · NO. 1 · PP. 285–294</text>
+  <text x="120" y="860" fill="#8f8998" font-family="Arial, sans-serif" font-size="23">Ridwan Y. Kulu · Scientific publication</text>
+</svg>

@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nw-bg: #070a0d;
+  --nw-deep: #101820;
+  --nw-steel: #34434b;
+  --nw-concrete: #687078;
+  --nw-warm: #f2b66d;
+  --nw-sodium: #d98c43;
+  --nw-cyan: #55c8d5;
+  --nw-text: #f1f0eb;
+  --nw-dim: #929ca3;
+  --nw-accent: #d5a66f;
+}
+
+html {
+  background: var(--nw-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--nw-bg);
+  color: var(--nw-text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(242, 182, 109, 0.28);
+  color: #f1f0eb;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #070a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #34434b;
+  border: 2px solid #070a0d;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #55c8d5;
+}
+
+.font-display {
+  font-family: "Cabinet Grotesk", "Plus Jakarta Sans", sans-serif;
+}
+.font-cinzel {
+  font-family: "Cinzel", Georgia, serif;
+}
+.font-hud {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+/* HUD panel — semi-opaque glass, 1px steel border, corner ticks */
+.hud-panel {
+  position: relative;
+  background: rgba(16, 24, 32, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(52, 67, 75, 0.7);
+}
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(85, 200, 213, 0.85);
+  border-left: 1px solid rgba(85, 200, 213, 0.85);
+}
+.hud-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(85, 200, 213, 0.85);
+  border-right: 1px solid rgba(85, 200, 213, 0.85);
+}
+
+.hud-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nw-cyan);
+}
+
+/* film grain */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* vignette to frame the 3D scene */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(4, 6, 9, 0.55) 100%);
+}
+
+@keyframes nw-blink {
+  0%, 55% { opacity: 1; }
+  60%, 100% { opacity: 0.15; }
+}
+.blink-dot {
+  animation: nw-blink 1.6s steps(1) infinite;
+}
+
+@keyframes nw-scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line {
+  animation: nw-scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes nw-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  95% { opacity: 1; }
+  97% { opacity: 0.7; }
+  98% { opacity: 1; }
+}
+.flicker {
+  animation: nw-flicker 7s linear infinite;
+}
+
+/* skill segmented meter */
+.meter-seg {
+  height: 100%;
+  flex: 1;
+  background: rgba(52, 67, 75, 0.45);
+  transform: skewX(-14deg);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+.meter-seg.on {
+  background: var(--nw-cyan);
+  box-shadow: 0 0 6px rgba(85, 200, 213, 0.55);
+}
+.meter-seg.on.hot {
+  background: var(--nw-warm);
+  box-shadow: 0 0 6px rgba(242, 182, 109, 0.55);
+}
+
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    rgba(85, 200, 213, 0.6),
+    rgba(52, 67, 75, 0.9) 30%,
+    rgba(52, 67, 75, 0.9) 70%,
+    rgba(242, 182, 109, 0.5)
+  );
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(146, 156, 163, 0.4);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-dot,
+  .scroll-line,
+  .flicker {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
