@@ -44,14 +44,14 @@ export default function Hero() {
   return (
     <section id="ch-01" data-testid="chapter-01" className="relative h-screen">
       <div className="absolute inset-x-0 bottom-0 h-1/3 lg:h-3/4 bg-gradient-to-t from-[#0A0E13]/90 via-[#0A0E13]/40 to-transparent pointer-events-none" />
-      <div className="relative h-full max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14 pt-24 pb-20 flex flex-col justify-end">
+      <div className="relative h-full max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-14 pt-32 pb-16 flex flex-col justify-center">
         <div className="grid lg:grid-cols-12 gap-10 items-end w-full">
           <div className="lg:col-span-7">
             <div className="font-hud text-[10px] sm:text-xs tracking-[0.35em] text-[#55C8D5] uppercase flex items-center gap-3">
               <span className="w-8 h-[1px] bg-[#55C8D5]/70" />
               {t.heroKicker}
             </div>
-            <h1 className="font-display tracking-tight text-[clamp(3rem,9vw,7rem)] leading-[0.95] mt-5">
+            <h1 className="tracking-tight text-[clamp(2.6rem,7.5vw,5.8rem)] leading-[0.95] mt-5">
               <span className="font-display-bold text-[#F1F0EB]">RIDWAN</span>
               <br />
               <span className="font-cinzel font-medium text-[#F2B66D] tracking-wide">Y. KULU</span>
@@ -66,7 +66,7 @@ export default function Hero() {
               <button
                 data-testid="hero-enter-complex-button"
                 onClick={enter}
-                className="font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 bg-[#F2B66D] text-[#070A0D] font-bold hover:bg-[#55C8D5] transition-colors duration-300"
+                className="btn-sweep font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 bg-[#F2B66D] text-[#070A0D] font-bold"
               >
                 {t.ctaEnter} ↓
               </button>
@@ -75,7 +75,7 @@ export default function Hero() {
                 href={IDENTITY.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 border border-[#F1F0EB]/30 text-[#F1F0EB] hover:border-[#F2B66D] hover:text-[#F2B66D] transition-colors duration-300"
+                className="link-underline font-hud text-[11px] tracking-[0.22em] uppercase px-7 py-3.5 border border-[#F1F0EB]/30 text-[#F1F0EB] hover:border-[#F2B66D] hover:text-[#F2B66D] transition-colors duration-300"
               >
                 {t.ctaCv}
               </a>

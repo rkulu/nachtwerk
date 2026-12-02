@@ -378,6 +378,42 @@ function Tank({ x, z, seed = 1 }) {
   );
 }
 
+function FlagIndonesia({ position }) {
+  const ref = useRef();
+  const phase = useMemo(() => Math.random() * Math.PI * 2, []);
+  useFrame(({ clock }) => {
+    if (!ref.current || scrollState.reduced) return;
+    const t = clock.elapsedTime * 1.8 + phase;
+    const posAttr = ref.current.geometry.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      const x = posAttr.getX(i);
+      const u = (x + 2.4) / 4.8;
+      posAttr.setZ(i, Math.sin(u * 5 - t) * 0.22 * u);
+    }
+    posAttr.needsUpdate = true;
+  });
+  const red = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b03a2c", side: THREE.DoubleSide, roughness: 0.9 }), []);
+  const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#e8e4da", side: THREE.DoubleSide, roughness: 0.9 }), []);
+  const h = 0.8;
+  return (
+    <group position={position}>
+      <C p={[0, 6.5, 0]} a={[0.1, 0.13, 13, 8]} m={MAT.steel} />
+      <mesh position={[0.04, 13.0, 0]} material={MAT.steel}>
+        <sphereGeometry args={[0.18, 8, 8]} />
+      </mesh>
+      <group position={[2.44, 12.1, 0]}>
+        <mesh ref={ref} material={red}>
+          <planeGeometry args={[4.8, h, 18, 1]} />
+        </mesh>
+        <mesh position={[0, -h, 0]} material={white}>
+          <planeGeometry args={[4.8, h, 18, 1]} />
+        </mesh>
+      </group>
+      <GlowDisc position={[0, 0.05, 0]} color="#d98c43" size={2.6} opacity={0.06} />
+    </group>
+  );
+}
+
 function Substation() {
   return (
     <group position={[-40, 0, -16]}>
@@ -404,29 +440,32 @@ function Substation() {
   );
 }
 
-function Fence() {
-  const ref = useRef();
-  const posts = useMemo(() => {
-    const arr = [];
-    for (let x = -70; x <= 70; x += 4) arr.push([x, -1.2]);
-    return arr;
-  }, []);
-  useLayoutEffect(() => {
-    const d = new THREE.Object3D();
-    posts.forEach((p, i) => {
-      d.position.set(p[0], 0.8, p[1]);
-      d.updateMatrix();
-      ref.current.setMatrixAt(i, d.matrix);
-    });
-    ref.current.instanceMatrix.needsUpdate = true;
-  }, [posts]);
+function ValveSkid() {
   return (
-    <group>
-      <instancedMesh ref={ref} args={[null, null, posts.length]} material={MAT.steel} frustumCulled={false}>
-        <cylinderGeometry args={[0.05, 0.05, 1.6, 6]} />
-      </instancedMesh>
-      <B p={[0, 1.45, -1.2]} s={[140, 0.04, 0.04]} m={MAT.steel} />
-      <B p={[0, 0.75, -1.2]} s={[140, 0.03, 0.03]} m={MAT.steelDark} />
+    <group position={[-8, 0, -13]}>
+      <B p={[0, 0.3, 0]} s={[3.2, 0.6, 1.8]} m={MAT.steelDark} />
+      <C p={[0, 1.1, 0]} a={[0.5, 0.5, 3.0, 12]} m={MAT.pipeRed} r={[0, 0, Math.PI / 2]} />
+      <C p={[-1.2, 2.2, 0]} a={[0.28, 0.28, 1.4, 10]} m={MAT.pipe} />
+      <mesh position={[-1.2, 3.1, 0]} rotation={[Math.PI / 2, 0, 0]} material={MAT.safety}>
+        <torusGeometry args={[0.5, 0.08, 8, 20]} />
+      </mesh>
+      <C p={[1.2, 2.0, 0]} a={[0.28, 0.28, 1.2, 10]} m={MAT.pipeYellow} />
+      <mesh position={[1.2, 2.8, 0]} rotation={[Math.PI / 2, 0, 0]} material={MAT.safety}>
+        <torusGeometry args={[0.42, 0.07, 8, 20]} />
+      </mesh>
+      <GlowDisc position={[0, 0.05, 0]} color="#d98c43" size={2.6} opacity={0.07} />
+    </group>
+  );
+}
+
+function PumpUnit() {
+  return (
+    <group position={[6, 0, -14]}>
+      <B p={[0, 0.5, 0]} s={[2.4, 1.0, 1.5]} m={MAT.steelDark} />
+      <C p={[1.5, 1.2, 0]} a={[0.62, 0.62, 1.5, 12]} m={MAT.pipeRed} r={[0, 0, Math.PI / 2]} />
+      <C p={[-0.6, 1.9, 0]} a={[0.3, 0.3, 1.8, 10]} m={MAT.pipe} />
+      <C p={[-0.6, 2.8, 0]} a={[0.42, 0.42, 0.3, 10]} m={MAT.steel} />
+      <GlowDisc position={[0, 0.05, 0]} color="#f2b66d" size={2.4} opacity={0.06} />
     </group>
   );
 }
@@ -460,32 +499,29 @@ function Conveyor() {
   );
 }
 
-function ValveSkid() {
+function Fence() {
+  const ref = useRef();
+  const posts = useMemo(() => {
+    const arr = [];
+    for (let x = -70; x <= 70; x += 4) arr.push([x, -1.2]);
+    return arr;
+  }, []);
+  useLayoutEffect(() => {
+    const d = new THREE.Object3D();
+    posts.forEach((p, i) => {
+      d.position.set(p[0], 0.8, p[1]);
+      d.updateMatrix();
+      ref.current.setMatrixAt(i, d.matrix);
+    });
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, [posts]);
   return (
-    <group position={[-8, 0, -13]}>
-      <B p={[0, 0.3, 0]} s={[3.2, 0.6, 1.8]} m={MAT.steelDark} />
-      <C p={[0, 1.1, 0]} a={[0.5, 0.5, 3.0, 12]} m={MAT.pipeRed} r={[0, 0, Math.PI / 2]} />
-      <C p={[-1.2, 2.2, 0]} a={[0.28, 0.28, 1.4, 10]} m={MAT.pipe} />
-      <mesh position={[-1.2, 3.1, 0]} rotation={[Math.PI / 2, 0, 0]} material={MAT.safety}>
-        <torusGeometry args={[0.5, 0.08, 8, 20]} />
-      </mesh>
-      <C p={[1.2, 2.0, 0]} a={[0.28, 0.28, 1.2, 10]} m={MAT.pipeYellow} />
-      <mesh position={[1.2, 2.8, 0]} rotation={[Math.PI / 2, 0, 0]} material={MAT.safety}>
-        <torusGeometry args={[0.42, 0.07, 8, 20]} />
-      </mesh>
-      <GlowDisc position={[0, 0.05, 0]} color="#d98c43" size={2.6} opacity={0.07} />
-    </group>
-  );
-}
-
-function PumpUnit() {
-  return (
-    <group position={[6, 0, -14]}>
-      <B p={[0, 0.5, 0]} s={[2.4, 1.0, 1.5]} m={MAT.steelDark} />
-      <C p={[1.5, 1.2, 0]} a={[0.62, 0.62, 1.5, 12]} m={MAT.pipeRed} r={[0, 0, Math.PI / 2]} />
-      <C p={[-0.6, 1.9, 0]} a={[0.3, 0.3, 1.8, 10]} m={MAT.pipe} />
-      <C p={[-0.6, 2.8, 0]} a={[0.42, 0.42, 0.3, 10]} m={MAT.steel} />
-      <GlowDisc position={[0, 0.05, 0]} color="#f2b66d" size={2.4} opacity={0.06} />
+    <group>
+      <instancedMesh ref={ref} args={[null, null, posts.length]} material={MAT.steel} frustumCulled={false}>
+        <cylinderGeometry args={[0.05, 0.05, 1.6, 6]} />
+      </instancedMesh>
+      <B p={[0, 1.45, -1.2]} s={[140, 0.04, 0.04]} m={MAT.steel} />
+      <B p={[0, 0.75, -1.2]} s={[140, 0.03, 0.03]} m={MAT.steelDark} />
     </group>
   );
 }
@@ -528,6 +564,7 @@ export default function Plant({ mobile }) {
       <Substation />
       <Conveyor />
       <Fence />
+      <FlagIndonesia position={[10, 0, -8]} />
 
       <LampPost x={-32} z={-2} withLight />
       <LampPost x={-16} z={-2} />
@@ -536,6 +573,7 @@ export default function Plant({ mobile }) {
       <LampPost x={32} z={-2} withLight />
       <LampPost x={-24} z={-10} flip />
       <LampPost x={8} z={-10} flip />
+      <FlagIndonesia position={[20, 0, -4]} />
 
       <ValveSkid />
       <PumpUnit />

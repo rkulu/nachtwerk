@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { CHAPTERS } from "@/data/portfolio";
 import LangToggle from "./LangToggle";
-import { useLang } from "@/lib/LangContext";
 
 export default function Nav({ chapter, onJump }) {
-  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -18,14 +16,21 @@ export default function Nav({ chapter, onJump }) {
     <header
       data-testid="main-nav-header"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        scrolled ? "bg-[#070A0D]/85 backdrop-blur-xl border-b border-[#34434B]/60" : "bg-transparent border-b border-transparent"
+        scrolled ? "bg-[#070A0D]/90 backdrop-blur-xl border-b border-[#34434B]/60" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-[1500px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-4">
-        <button data-testid="nav-brand-button" onClick={() => onJump(0)} className="text-left group shrink-0">
-          <div className="font-display text-lg sm:text-xl tracking-tight text-[#F1F0EB] leading-none">
-            Ridwan<span className="text-[#F2B66D]">Kulu</span>
-          </div>
+      <div className="max-w-[1500px] mx-auto px-5 sm:px-8 h-[64px] flex items-center justify-between gap-4">
+        <button
+          data-testid="nav-brand-button"
+          onClick={() => onJump(0)}
+          className="flex items-center gap-2.5 group shrink-0"
+        >
+          <span className="w-9 h-9 rounded-lg bg-[#F2B66D] text-[#070A0D] font-display text-[13px] font-bold flex items-center justify-center tracking-tight group-hover:bg-[#55C8D5] transition-colors duration-300">
+            RK
+          </span>
+          <span className="hidden sm:block font-hud text-[10px] tracking-[0.28em] text-[#929CA3] group-hover:text-[#F1F0EB] transition-colors uppercase">
+            Ridwan Kulu
+          </span>
         </button>
 
         <nav className="hidden lg:flex items-center gap-7">
